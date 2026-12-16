@@ -17,7 +17,7 @@ Gem::Specification.new do |spec|
   # the rest of the apex checkout (tests, docs, build dirs, logs) stays out.
   apex_src_dir = File.join(__dir__, 'ext', 'apex_ext', 'apex_src')
   apex_src_pattern = %r{\A(?:LICENSE|include/.+\.(?:h|modulemap)|src/.+\.[ch]|PackageSupport/cmark-gfm/[^/]+\.h|
-                          vendor/cmark-gfm/(?:COPYING|src/[^/]+\.(?:c|h|inc)|extensions/[^/]+\.[ch]))\z}x
+                          vendor/cmark-gfm/(?:COPYING|src/(?:apex_cmark/)?[^/]+\.(?:c|h|inc)|extensions/(?:apex_cmark/)?[^/]+\.[ch]))\z}x
   apex_src_files = Dir.chdir(apex_src_dir) do
     tracked = `git ls-files -z --recurse-submodules 2>/dev/null`.split("\0")
     tracked = Dir.glob('**/*') if tracked.empty?
