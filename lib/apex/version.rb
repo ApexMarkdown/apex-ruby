@@ -6,7 +6,7 @@ module Apex
   # via Apex::Native.version.
   module Version
     # Current gem version.
-    VERSION = "1.0.55"
+    VERSION = "1.0.56"
   end
 
   # Shortcut to gem version string.
